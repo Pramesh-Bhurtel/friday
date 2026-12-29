@@ -1,0 +1,75 @@
+/* Dark page, ring lamp. Red is used for approval and nothing else. */
+:root {
+  --night: #0e272e; --raised: #15343c; --edge: #55777c; --text: #e6eeea; --soft: #a9bfbf;
+  --lamp: #86a3a7;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body { background: var(--night); color: var(--text); font: 16px/1.45 "Segoe UI Variable Text", "Segoe UI", sans-serif; }
+#app {
+  min-height: 100dvh; height: 100dvh; max-width: 1180px; margin: 0 auto; padding: 0 28px;
+  display: grid; column-gap: 40px;
+  grid-template: "head head" auto "lamp words" minmax(170px, 1.5fr) "ask ask" auto "log log" minmax(110px, 1fr) "foot foot" auto / minmax(0, 1fr) minmax(0, 1.35fr);
+}
+#app[data-state=listening] { --lamp: #45d394; }
+#app[data-state=thinking] { --lamp: #a5cdee; }
+#app[data-state=speaking] { --lamp: #f5b84f; }
+#app[data-state=confirm] { --lamp: #ff6a4d; }
+#app[data-state=error], #app[data-state=closed] { --lamp: #ffffff; }
+
+header { grid-area: head; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 0 8px; }
+h1 { font: 400 26px/1 "Sitka Heading", Georgia, serif; }
+#mode { background: var(--text); color: var(--night); padding: 4px 12px; font-size: 15px; }
+#mode.real { background: none; color: var(--text); outline: 2px solid var(--text); outline-offset: -2px; }
+#app.real { box-shadow: inset 0 0 0 5px var(--text); }
+#mic-sign { font-weight: 600; padding: 4px 12px; border: 2px solid var(--edge); color: var(--soft); }
+#mic-sign.on { background: #45d394; border-color: #45d394; color: #082018; }
+#mic-sign.on::before { content: "\25CF  "; }
+#tools { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+#tools button { padding: 6px 14px; font-size: 15px; }
+#wake[aria-checked=true] { background: #45d394; border-color: #45d394; color: #082018; }
+canvas { grid-area: lamp; width: 100%; height: 100%; min-height: 0; }
+#words { grid-area: words; align-self: center; min-width: 0; }
+#state { font: 900 clamp(46px, 8.6vw, 104px)/.98 "Segoe UI Black", "Arial Black", sans-serif; letter-spacing: -.03em; color: var(--lamp); }
+#detail { font-size: 19px; margin-top: 12px; max-width: 34em; max-height: 5.8em; overflow: auto; }
+
+#ask { grid-area: ask; display: flex; gap: 28px; align-items: center; padding: 18px 24px; margin-bottom: 8px; background: #f6efe2; color: #17282b; border-radius: 14px; color-scheme: light; }
+#what { flex: 1; min-width: 0; }
+h2 { font-size: 20px; line-height: 1.3; }
+#exact { font: 16px/1.45 "Cascadia Mono", Consolas, monospace; background: #e6dbc5; padding: 10px 12px; margin: 10px 0 14px; border-radius: 6px; overflow-wrap: anywhere; white-space: pre-wrap; max-height: 7.5em; overflow: auto; }
+#buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+#how { margin-top: 10px; font-size: 15px; }
+#clock { text-align: center; min-width: 118px; }
+#count { display: block; font: 900 88px/1 "Segoe UI Black", "Arial Black", sans-serif; font-variant-numeric: tabular-nums; }
+#unit { font-size: 15px; }
+
+#log { grid-area: log; overflow: auto; list-style: none; padding: 6px 0; min-height: 0; }
+#log li { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 12px; padding: 5px 0; }
+#log b { color: var(--soft); font-weight: 600; font-size: 15px; }
+#log span { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 72ch; }
+
+footer { grid-area: foot; display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 0 20px; }
+form { flex: 1; min-width: 200px; display: flex; }
+button, input { font: inherit; border-radius: 999px; padding: 11px 24px; border: 2px solid var(--edge); background: var(--raised); color: inherit; }
+button { font-weight: 600; cursor: pointer; }
+button:hover:not(:disabled) { border-color: currentColor; }
+button:disabled, input:disabled { opacity: .5; cursor: default; }
+input { flex: 1; min-width: 0; }
+input::placeholder { color: var(--soft); opacity: 1; }
+#mic { background: var(--text); color: var(--night); border-color: var(--text); min-width: 150px; }
+#no { background: #fff; border-color: #17282b; }
+#ok { background: #bd2f17; border-color: #bd2f17; color: #fff; }
+#ok:hover:not(:disabled) { background: #9c2410; border-color: #9c2410; }
+:focus-visible { outline: 3px solid #ffd98f; outline-offset: 3px; }
+#ask :focus-visible { outline-color: #17282b; }
+
+@media (max-width: 720px) {
+  #app { height: auto; padding: 0 16px; grid-template: "head" auto "lamp" 200px "words" auto "ask" auto "log" minmax(140px, auto) "foot" auto / minmax(0, 1fr); }
+  #words { text-align: center; }
+  #log { max-height: 36dvh; }
+  #detail { margin-inline: auto; }
+  #ask { flex-direction: column-reverse; align-items: stretch; gap: 8px; padding: 16px; }
+  #count { font-size: 64px; }
+}

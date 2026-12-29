@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friday</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" data-state="closed">
+  <header>
+    <h1>Friday</h1>
+    <strong id="mode" hidden></strong>
+    <span id="mic-sign" role="status" hidden></span>
+    <span id="tools"><button id="switch" type="button" disabled></button><button id="quit" type="button" disabled>Close Friday</button></span>
+  </header>
+  <canvas id="lamp" aria-hidden="true"></canvas>
+  <div id="words" role="status">
+    <div id="state">Connecting</div>
+    <p id="detail"></p>
+  </div>
+  <section id="ask" aria-label="Waiting for your approval" hidden>
+    <div id="what">
+      <h2 id="title"></h2>
+      <div id="exact"></div>
+      <div id="buttons">
+        <button id="no" type="button">Cancel</button>
+        <button id="ok" type="button" tabindex="-1"></button>
+      </div>
+      <p id="how"></p>
+    </div>
+    <div id="clock"><span id="count"></span><span id="unit"></span></div>
+  </section>
+  <ol id="log" aria-label="Transcript" tabindex="0"></ol>
+  <footer>
+    <button id="mic" type="button" disabled>Talk</button>
+    <button id="mute" type="button" disabled>Mute voice</button>
+    <button id="wake" type="button" role="switch" aria-checked="false" disabled>Wake word: off</button>
+    <form id="form"><input id="text" aria-label="Type a request" placeholder="Or type a request"
+      autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="500" disabled></form>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
