@@ -62,5 +62,10 @@ The [setup guide](docs/SETUP.md) has every step and fixes for common problems.
 
 ## Licence
 
-No licence has been chosen for this code yet, so all rights are reserved for now.
-The parts it uses have their own licences: see [THIRD-PARTY.md](THIRD-PARTY.md).
+Copyright (C) 2026 Pramesh-Bhurtel
+
+Friday is free software under the [GNU General Public License, version 3](LICENSE) only. You may use, change and
+share it. If you pass on Friday or a changed version, you must share its source code under the same licence.
+It comes with no warranty.
+
+The voices, models and libraries it uses have their own licences: see [THIRD-PARTY.md](THIRD-PARTY.md).

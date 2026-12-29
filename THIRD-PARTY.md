@@ -15,4 +15,4 @@ Check the licences yourself before sharing Friday with others or selling it.
 | Ollama | MIT |
 | NVIDIA cuBLAS files | NVIDIA's own licence |
 
-If you pass Friday on to others, note that Piper's GPL-3.0 may set conditions for the parts that use it.
+Friday's own code is GPL-3.0 (see [LICENSE](LICENSE)), the same licence as Piper.
