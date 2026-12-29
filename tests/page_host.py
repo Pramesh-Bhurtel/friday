@@ -3,12 +3,12 @@ but risky actions, speech and hearing are replaced with recorders."""
 import json, sys, tempfile, threading, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from ultron import actions, config
-from ultron.assistant import Assistant
-from ultron.listen import Heard
-from ultron.server import PageServer
-from ultron.session import Session
-from ultron.voice import Speaker
+from friday import actions, config
+from friday.assistant import Assistant
+from friday.listen import Heard
+from friday.server import PageServer
+from friday.session import Session
+from friday.voice import Speaker
 tmp = Path(tempfile.mkdtemp()); (tmp / "Desktop").mkdir(); (tmp / "Desktop" / "junk.txt").write_text("x")
 config.SETTINGS_FILE = tmp / "s.json"; config.DELETE_ROOTS = [tmp / "Desktop"]; config.CONFIRM_SECONDS = 6
 did = []; actions.recycle = lambda p: did.append(str(p)); actions.run_command = lambda c: did.append(c) or "ok"
@@ -33,7 +33,7 @@ class L:
         try: return self._record(finished)
         finally: s._mic(False)
     def _record(self, finished):
-        from ultron.safety import Refused
+        from friday.safety import Refused
         if self.error: raise Refused(self.error)
         for i in range(400):
             self.on_level(600 + 2400 * (i % 7) / 7); time.sleep(0.03)

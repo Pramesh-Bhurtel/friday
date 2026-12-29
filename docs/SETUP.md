@@ -60,7 +60,7 @@ If Windows blocks the microphone, type `mic settings` and allow desktop apps to 
 | It doesn't hear you | Type `mics`, pick the right one (`mic 1`), then check `mic settings`. |
 | Ctrl+Alt+U does nothing | Another app uses it. Friday says so when it starts. |
 | The page says Closed | Type `page` in the black window, or start Friday again. |
-| The shortcut is gone | Run `.venv\Scripts\python.exe -m ultron.desktop` in this folder. |
+| The shortcut is gone | Run `.venv\Scripts\python.exe -m friday.desktop` in this folder. |
 | You moved the folder | Delete `.venv`, then run setup again. |
 
 AI start-up details are in `.cache\ollama.log`.

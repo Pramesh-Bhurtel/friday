@@ -1,4 +1,4 @@
-"""Speech to text on the GPU: python -m ultron.whisper_worker MODEL_DIR DLL_DIR HINTS
+"""Speech to text on the GPU: python -m friday.whisper_worker MODEL_DIR DLL_DIR HINTS
 
 Reads a 4-byte length + 16 kHz 16-bit mono sound, answers with one JSON frame.
 Works only in memory and only offline: nothing is saved or sent anywhere.

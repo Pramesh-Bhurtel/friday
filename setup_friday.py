@@ -296,7 +296,7 @@ def main() -> int:
         install_ai()
     shutil.rmtree(TEMP, ignore_errors=True)
     if not args.no_shortcut:
-        subprocess.run([str(VENV_PYTHON), "-m", "ultron.desktop"], cwd=ROOT, check=True)
+        subprocess.run([str(VENV_PYTHON), "-m", "friday.desktop"], cwd=ROOT, check=True)
     print("\nFriday is ready. Double-click friday-page.bat"
           + ("." if args.no_shortcut else ", or Friday on your desktop."))
     return 0

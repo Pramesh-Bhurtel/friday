@@ -61,7 +61,7 @@ class OnlyOne:
     """Opening Friday twice would load everything twice. The second copy just
     asks the first one to show its page."""
 
-    def __init__(self, name="UltronAssistant"):
+    def __init__(self, name="FridayAssistant"):
         self._mutex = _k32.CreateMutexW(None, False, f"Local\\{name}")
         self.first = ctypes.get_last_error() != ERROR_EXISTS
         self._event = _k32.CreateEventW(None, False, False, f"Local\\{name}Page")
@@ -95,8 +95,8 @@ def make_icon(path):
 
 
 def make_shortcut(folder=None):
-    """Create "Friday" on the desktop: python -m ultron.desktop"""
-    icon = config.PROJECT / "ultron" / "web" / "friday.ico"
+    """Create "Friday" on the desktop: python -m friday.desktop"""
+    icon = config.PROJECT / "friday" / "web" / "friday.ico"
     make_icon(icon)
     folder = folder or config.desktop_folder()
     quote = lambda p: "'" + str(p).replace("'", "''") + "'"
@@ -111,7 +111,7 @@ def make_shortcut(folder=None):
             link = folder / "Friday Voice Assistant.lnk"
     script = (f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut({quote(link)});"
               f"$s.TargetPath={quote(target)};"
-              "$s.Arguments='-m ultron --page';"
+              "$s.Arguments='-m friday --page';"
               f"$s.WorkingDirectory={quote(config.PROJECT)};$s.IconLocation={quote(icon)};"
               "$s.Description='Friday voice assistant';$s.Save()")
     subprocess.run(["powershell.exe", "-NoProfile", "-Command", script], check=True,

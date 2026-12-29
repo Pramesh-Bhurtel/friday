@@ -1,5 +1,5 @@
 import pytest
-from ultron import config, server, voice
+from friday import config, server, voice
 
 
 @pytest.fixture(autouse=True)

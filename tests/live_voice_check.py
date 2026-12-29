@@ -7,8 +7,8 @@ import comtypes
 from comtypes import CLSCTX_ALL
 from pycaw.api.endpointvolume import IAudioMeterInformation
 from pycaw.pycaw import AudioUtilities
-from ultron import actions, config, llm, voice
-from ultron.assistant import Assistant
+from friday import actions, config, llm, voice
+from friday.assistant import Assistant
 
 meter = AudioUtilities.GetSpeakers()._dev.Activate(IAudioMeterInformation._iid_, CLSCTX_ALL, None).QueryInterface(IAudioMeterInformation)
 def loudest(seconds):

@@ -18,7 +18,7 @@
 
 ## Code
 
-The Python package is called `ultron`, the project's first name.
+The Python package is called `friday`.
 
 | File | Job |
 |---|---|

@@ -1,11 +1,11 @@
 import json, subprocess, sys, time
 from pathlib import Path
 import psutil, pytest
-from ultron import actions, config, llm
-from ultron.assistant import Assistant
-from ultron.brain import CHOICES, SCHEMA, Brain
-from ultron.rules import parse
-from ultron.safety import Refused
+from friday import actions, config, llm
+from friday.assistant import Assistant
+from friday.brain import CHOICES, SCHEMA, Brain
+from friday.rules import parse
+from friday.safety import Refused
 
 
 class EvilModel:
@@ -86,7 +86,7 @@ def test_ai_cannot_delete_outside_or_run_hidden_text(evil):
 
 def test_practice_is_the_default():
     assert Assistant(model=EvilModel()).practice
-    src = Path(__file__).parent.parent.joinpath("ultron/__main__.py").read_text("utf-8")
+    src = Path(__file__).parent.parent.joinpath("friday/__main__.py").read_text("utf-8")
     assert "bot = Assistant()" in src and "practice=False" not in src
 
 
@@ -109,9 +109,9 @@ def test_low_memory_warns_and_starts_nothing(monkeypatch, ram, gpu, commit, word
     assert not bot.model.loaded
 
 
-def test_server_dies_with_ultron():
+def test_server_dies_with_friday():
     """If Friday crashes, Windows must clean up the AI server."""
-    code = ("import subprocess,sys,os;from ultron import llm;j=llm._new_job();"
+    code = ("import subprocess,sys,os;from friday import llm;j=llm._new_job();"
             "p=subprocess.Popen(['ping','-n','60','127.0.0.1'],stdout=subprocess.DEVNULL);"
             "assert llm._k32.AssignProcessToJobObject(j,int(p._handle));print(p.pid,flush=True);os._exit(1)")
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, cwd=Path(__file__).parent.parent)

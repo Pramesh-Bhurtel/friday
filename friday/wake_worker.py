@@ -1,4 +1,4 @@
-"""Listens for one word: python -m ultron.wake_worker MODEL_DIR
+"""Listens for one word: python -m friday.wake_worker MODEL_DIR
 
 Reads 4-byte length + 16 kHz 16-bit sound, and answers "wake" when it hears
 "Friday". Works offline and in memory only: nothing is saved or sent.

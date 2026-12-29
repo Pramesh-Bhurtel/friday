@@ -4,7 +4,7 @@ import re, sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import numpy as np
-from ultron import config, listen, llm, voice
+from friday import config, listen, llm, voice
 SAY = ["Open calculator.", "Volume thirty.", "Shut down.", "Delete junk dot txt.", "Why is the sky blue?", "Find my budget.",
        "Friday, open YouTube.", "Mute.", "What is the weather in Kathmandu?", "Cancel."]
 norm = lambda t: re.sub(r"\W", "", listen.tidy(t).lower().replace("thirty", "30"))

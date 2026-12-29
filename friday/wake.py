@@ -34,7 +34,7 @@ class WakeProcess(HelperProcess):
     label = "The wake word listener"
 
     def __init__(self):
-        super().__init__("ultron.wake_worker", str(config.WAKE_DIR))
+        super().__init__("friday.wake_worker", str(config.WAKE_DIR))
         try:
             self.next(30)
             self.trim()

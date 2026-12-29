@@ -3,16 +3,16 @@ from contextlib import contextmanager
 from pathlib import Path
 import psutil, pytest
 from test_step4 import FakeListener, Model, Piper, say
-from ultron import actions, config, desktop, listen, llm, wake as wake_mod
-from ultron.assistant import Assistant
-from ultron.brain import CHOICES
-from ultron.listen import Heard, Listener
-from ultron.rules import parse
-from ultron.safety import Refused
-from ultron.server import PageServer
-from ultron.session import Session
-from ultron.voice import Speaker
-from ultron.wake import WakeWord, said_name
+from friday import actions, config, desktop, listen, llm, wake as wake_mod
+from friday.assistant import Assistant
+from friday.brain import CHOICES
+from friday.listen import Heard, Listener
+from friday.rules import parse
+from friday.safety import Refused
+from friday.server import PageServer
+from friday.session import Session
+from friday.voice import Speaker
+from friday.wake import WakeWord, said_name
 
 TONE = array.array("h", [int(3000 * math.sin(i / 3)) for i in range(320)]).tobytes()
 
@@ -125,7 +125,7 @@ def test_listener_crash_turns_it_off(s):
 
 @pytest.mark.parametrize("t,yes", [("Friday.", 1), ("Friday", 1), ("Hey Friday, open YouTube", 1), ("Fryday, volume up", 1), ("Okay. Friday, why", 1), ("Friday open notepad", 1), ("Friday, is it raining?", 1),
     ("See you on Friday.", 0), ("On Friday we left", 0), ("Friday night was fun", 0), ("Friday is a holiday", 0), ("Last Friday, she called", 0), ("It is due by Friday, open the file", 0), ("Good Friday", 0),
-    ("Black Friday deals", 0), ("Fridays are busy", 0), ("Friday's my favourite day", 0), ("Friday’s profile", 0), ("Fry it today", 0), ("The fridge is open", 0), ("Thursday, Friday, Saturday", 0), ("", 0), ("Ultron, open YouTube", 0)])
+    ("Black Friday deals", 0), ("Fridays are busy", 0), ("Friday's my favourite day", 0), ("Friday’s profile", 0), ("Fry it today", 0), ("The fridge is open", 0), ("Thursday, Friday, Saturday", 0), ("", 0), ("Alexa, open YouTube", 0)])
 def test_double_check(t, yes): assert said_name(t) == bool(yes)
 
 
@@ -174,19 +174,19 @@ def test_only_one_copy():
 def test_shortcut(tmp_path, monkeypatch):
     link = desktop.make_shortcut(tmp_path); assert link.exists()
     out = subprocess.run(["powershell.exe", "-NoProfile", "-Command", f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut('{link}');$s.TargetPath;$s.Arguments;$s.WorkingDirectory"], capture_output=True, text=True).stdout.split("\n")
-    assert Path(out[0].strip()).exists() and out[1].strip() == "-m ultron --page" and Path(out[2].strip()) == config.PROJECT
+    assert Path(out[0].strip()).exists() and out[1].strip() == "-m friday --page" and Path(out[2].strip()) == config.PROJECT
 
     subprocess.run(["powershell.exe", "-NoProfile", "-Command", f"$s=(New-Object -ComObject WScript.Shell).CreateShortcut('{link}');$s.TargetPath='C:\\Windows\\notepad.exe';$s.Save()"])
     assert desktop.make_shortcut(tmp_path).name == "Friday Voice Assistant.lnk"       # someone else's is kept
 
 
 def test_nothing_starts_with_windows():
-    src = "".join(p.read_text("utf-8") for p in (config.PROJECT / "ultron").glob("*.py")); assert not re.search(r"CurrentVersion\\+Run|Startup|schtasks", src)
+    src = "".join(p.read_text("utf-8") for p in (config.PROJECT / "friday").glob("*.py")); assert not re.search(r"CurrentVersion\\+Run|Startup|schtasks", src)
 
 
 def test_wake_worker_really_hears_the_word():
     import struct
-    from ultron.voice import PiperProcess
+    from friday.voice import PiperProcess
     if llm.free_ram_mb() < 600: pytest.skip("not enough free memory right now")
     p = PiperProcess("john"); pcm = p.speak("Friday, open calculator."); rate = p.rate; p.close()
     a = array.array("h", pcm); n = int(len(a) * 16000 / rate); a = array.array("h", [int(a[int(i * rate / 16000)] * 0.4) for i in range(n - 1)]).tobytes()

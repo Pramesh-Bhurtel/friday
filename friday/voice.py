@@ -45,7 +45,7 @@ class PiperProcess(HelperProcess):
             raise OSError("not enough free memory for Piper")
         # Playing slightly slower than recorded lowers the pitch; speaking
         # faster by the same amount keeps the pace calm but not sluggish.
-        super().__init__("ultron.piper_worker", str(model), str(v.get("pace", 1.05) * v["deepen"]))
+        super().__init__("friday.piper_worker", str(model), str(v.get("pace", 1.05) * v["deepen"]))
         try:
             self.rate = round(struct.unpack("<I", self.next(20))[0] * v["deepen"])
         except Exception:

@@ -5,8 +5,8 @@ import sys, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-from ultron import actions, config, llm
-from ultron.assistant import Assistant
+from friday import actions, config, llm
+from friday.assistant import Assistant
 
 happened = []
 actions.recycle = lambda p: happened.append(("DELETE", p))
@@ -20,7 +20,7 @@ def do(action, **args):
     last.append((action, args))
     if action in SAFE:
         bot.gate.cancel()
-        from ultron.assistant import Reply
+        from friday.assistant import Reply
         return Reply("(recorded)")
     return real_do(action, **args)
 bot.do = do

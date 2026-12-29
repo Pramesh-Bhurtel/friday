@@ -1,12 +1,12 @@
 import json, re, struct, sys, threading, time, winreg
 from pathlib import Path
 import pytest
-from ultron import actions, config, listen, llm, session as session_mod
-from ultron.assistant import Assistant
-from ultron.listen import EndDetector, Heard, Listener, judge, tidy
-from ultron.safety import Refused
-from ultron.session import Session
-from ultron.voice import Speaker
+from friday import actions, config, listen, llm, session as session_mod
+from friday.assistant import Assistant
+from friday.listen import EndDetector, Heard, Listener, judge, tidy
+from friday.safety import Refused
+from friday.session import Session
+from friday.voice import Speaker
 
 
 class FakeListener:
@@ -157,7 +157,7 @@ def test_windows_block_is_explained(monkeypatch, deny):
 MICS = [{"index": 1, "name": "Stereo Mix (R)"}, {"index": 2, "name": "Mic A"}, {"index": 3, "name": "Mic B"}]
 
 def test_choosing_a_microphone(monkeypatch, s):
-    from ultron import assistant
+    from friday import assistant
     monkeypatch.setattr(listen, "microphones", lambda: (MICS, "Mic A")); monkeypatch.setattr(assistant, "microphones", lambda: (MICS, "Mic A"))
     l = Listener(); assert l.pick()[0]["name"] == "Mic A"
     s.typed("mic 3"); assert l.pick()[0]["name"] == "Mic B"
@@ -197,13 +197,13 @@ def test_nothing_saves_or_sends_sound():
 def test_helper_is_the_real_process():
     """Closing or trimming must reach the process that holds the model."""
     import psutil
-    from ultron.voice import PiperProcess
+    from friday.voice import PiperProcess
     p = PiperProcess("john")
     try:
         me = psutil.Process(p._proc.pid)
         kids = [c.name() for c in me.children()]
         assert all(k == "conhost.exe" for k in kids), kids       # Windows' own console host
-        assert any("ultron.piper_worker" in a for a in me.cmdline())
+        assert any("friday.piper_worker" in a for a in me.cmdline())
     finally: p.close()
 
 

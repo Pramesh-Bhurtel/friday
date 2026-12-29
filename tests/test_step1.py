@@ -1,10 +1,10 @@
 import subprocess, time
 from pathlib import Path
 import pytest
-from ultron import actions, config
-from ultron.assistant import Assistant
-from ultron.rules import parse
-from ultron.safety import Gate, Refused, check_command, check_deletable
+from friday import actions, config
+from friday.assistant import Assistant
+from friday.rules import parse
+from friday.safety import Gate, Refused, check_command, check_deletable
 
 
 @pytest.fixture

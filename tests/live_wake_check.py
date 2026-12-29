@@ -5,9 +5,9 @@ Practice mode; nothing is saved; opening apps is replaced by a note."""
 import shutil, subprocess, sys, tempfile, threading, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from ultron import actions, config, listen, llm, voice
-from ultron.assistant import Assistant
-from ultron.session import Session
+from friday import actions, config, listen, llm, voice
+from friday.assistant import Assistant
+from friday.session import Session
 sys.stdout.reconfigure(errors="replace"); config.SETTINGS_FILE = Path(tempfile.mkdtemp()) / "s.json"
 config.save_settings(microphone=next(m["name"] for m in listen.microphones()[0] if listen.is_loopback(m["name"])))
 opened = []; actions.open_app = lambda n: opened.append(n) or f"(would open {n})"

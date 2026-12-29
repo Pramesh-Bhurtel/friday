@@ -55,5 +55,5 @@ Friday remembers these in `settings.json`:
 | `mics`, then `mic 1` | chooses the microphone |
 | `mic settings` | opens the Windows microphone page |
 
-Limits and timings are in `ultron\config.py`. Close Friday before editing it. File search looks in your
+Limits and timings are in `friday\config.py`. Close Friday before editing it. File search looks in your
 user folder and on drive `E:` if there is one; change `SEARCH_ROOTS` to search elsewhere.

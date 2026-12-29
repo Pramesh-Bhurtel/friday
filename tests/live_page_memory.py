@@ -3,16 +3,16 @@ import shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
 import psutil
-from ultron import config, llm
-from ultron.assistant import Assistant
-from ultron.server import PageServer
-from ultron.session import Session
+from friday import config, llm
+from friday.assistant import Assistant
+from friday.server import PageServer
+from friday.session import Session
 config.SETTINGS_FILE = config.PROJECT / ".cache" / "check-settings.json"
 free = lambda: (time.sleep(2), llm.free_ram_mb())[1]
 print("nothing loaded: free", free()); bot = Assistant(); s = Session(bot, lambda t: print("  ", t)); w = PageServer(s)
 print("page server on: free", free())
 s.typed("why is the sky blue"); bot.speaker.wait(); bot.listener.load(); a = free(); print("AI + voice + hearing: free", a, "| GPU used", 6141 - llm.free_gpu_mb(), "|", bot._memory())
-tmp = tempfile.mkdtemp(prefix="ultron-page-")
+tmp = tempfile.mkdtemp(prefix="friday-page-")
 edge = subprocess.Popen(["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "--headless=new", "--no-first-run", "--remote-debugging-port=0", "--user-data-dir=" + tmp, "--window-size=1200,860", w.link()])
 try:
     time.sleep(5); tree = [edge_p := psutil.Process(edge.pid), *edge_p.children(recursive=True)]

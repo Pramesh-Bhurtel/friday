@@ -1,6 +1,6 @@
 // Drives the real page in a real browser: node tests/live_page_check.mjs [folder for pictures]
 import { spawn } from "node:child_process"; import http from "node:http"; import fs from "node:fs"; import os from "node:os"; import path from "node:path"; import readline from "node:readline";
-const root = path.resolve(import.meta.dirname, ".."), pics = process.argv[2], tmp = fs.mkdtempSync(path.join(os.tmpdir(), "ultron-page-"));
+const root = path.resolve(import.meta.dirname, ".."), pics = process.argv[2], tmp = fs.mkdtempSync(path.join(os.tmpdir(), "friday-page-"));
 const nap = ms => new Promise(r => setTimeout(r, ms)); let bad = 0;
 const check = (name, ok, extra = "") => { if (!ok) bad++; console.log(ok ? "ok  " : "FAIL", name, ok ? "" : JSON.stringify(extra)); };
 const host = spawn(path.join(root, ".venv/Scripts/python.exe"), ["tests/page_host.py", "--real"], { cwd: root, stdio: ["pipe", "pipe", "inherit"] });

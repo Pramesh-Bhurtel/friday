@@ -5,9 +5,9 @@
 import sys, threading, time
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent.parent))
-from ultron import actions, config, listen, llm, voice
-from ultron.assistant import Assistant
-from ultron.session import Session
+from friday import actions, config, listen, llm, voice
+from friday.assistant import Assistant
+from friday.session import Session
 sys.stdout.reconfigure(errors="replace")
 config.SETTINGS_FILE = config.PROJECT / ".cache" / "check-settings.json"
 config.save_settings(microphone=config.json.loads((config.PROJECT / "settings.json").read_text()).get("microphone") if (config.PROJECT / "settings.json").exists() else None)
@@ -32,7 +32,7 @@ def split():
     import psutil
     for c in psutil.Process().children(recursive=True):
         try:
-            if c.memory_info().rss > 20 << 20: print(f"     {c.name()} {' '.join(a for a in c.cmdline() if 'ultron.' in a)}: {c.memory_info().rss >> 20} MB")
+            if c.memory_info().rss > 20 << 20: print(f"     {c.name()} {' '.join(a for a in c.cmdline() if 'friday.' in a)}: {c.memory_info().rss >> 20} MB")
         except psutil.Error: pass
 vol = actions.get_volume(); print("RAM free at start:", llm.free_ram_mb(), "MB, volume", vol)
 try:

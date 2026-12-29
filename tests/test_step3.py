@@ -1,9 +1,9 @@
 import re, time
 import pytest
-from ultron import actions, config, voice
-from ultron.assistant import Assistant
-from ultron.rules import parse
-from ultron.voice import Speaker, speakable
+from friday import actions, config, voice
+from friday.assistant import Assistant
+from friday.rules import parse
+from friday.voice import Speaker, speakable
 
 
 class FakePiper:

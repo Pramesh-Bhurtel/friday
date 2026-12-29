@@ -3,8 +3,8 @@ Your browser isn't opened, and no risky action is approved. About a minute."""
 import os, subprocess, sys, time, psutil
 from pathlib import Path
 ROOT = Path(__file__).parent.parent; sys.path.insert(0, str(ROOT))
-from ultron import llm
-RUN = "import os,sys,tempfile,pathlib; from ultron import config; config.SETTINGS_FILE=pathlib.Path(tempfile.mkdtemp())/'s.json'; os.startfile=lambda u: print('LINK',flush=True); sys.argv=['ultron','--page']; from ultron.__main__ import main; main()"
+from friday import llm
+RUN = "import os,sys,tempfile,pathlib; from friday import config; config.SETTINGS_FILE=pathlib.Path(tempfile.mkdtemp())/'s.json'; os.startfile=lambda u: print('LINK',flush=True); sys.argv=['friday','--page']; from friday.__main__ import main; main()"
 bad = 0
 def family(p):
     try: return [p] + p.children(recursive=True)
@@ -34,9 +34,9 @@ for how in ("quit", "crash"):
     check("opens with its page", until(lambda: said(p, "LINK"), 20)); check("practice mode, wake word off", said(p, "PRACTICE MODE") and said(p, "Wake word: off")); print("    note:", [l for l in p.out if "NOTE" in l])
     base = mb(family(me)); f0 = llm.free_ram_mb()
     if how == "quit":
-        q = subprocess.run([sys.executable, "-m", "ultron"], cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True); check("second copy only calls the first", "already open" in q.stdout and until(lambda: sum("LINK" in l for l in p.out) == 2, 5))
+        q = subprocess.run([sys.executable, "-m", "friday"], cwd=ROOT, stdin=subprocess.DEVNULL, capture_output=True, text=True); check("second copy only calls the first", "already open" in q.stdout and until(lambda: sum("LINK" in l for l in p.out) == 2, 5))
     tell(p, "mute voice"); tell(p, "wake word on"); on = until(lambda: said(p, "wake word is on"), 20); check("wake word turns on", on, "" if on else p.out[-3:])
-    time.sleep(3); fam = family(me); k = next((x for x in fam if "ultron.wake_worker" in " ".join(x.cmdline())), None)
+    time.sleep(3); fam = family(me); k = next((x for x in fam if "friday.wake_worker" in " ".join(x.cmdline())), None)
     if k: others = [x for x in fam if x.pid != k.pid]; [x.cpu_percent() for x in fam]; time.sleep(5); print(f"    wake word running: {k.memory_info().rss >> 20} MB, CPU {k.cpu_percent() / os.cpu_count():.1f}% helper + {sum(x.cpu_percent() for x in others) / os.cpu_count():.1f}% rest of the whole PC; Friday total {mb(fam)} MB (was {base}); free {f0} -> {llm.free_ram_mb()} MB")
     if how == "quit": tell(p, "why is the sky blue"); check("AI answers", until(lambda: any(l.startswith("Friday:") and "blue" in l.lower() for l in p.out), 60), p.out[-1][:90]); print(f"    with the AI too: free {llm.free_ram_mb()} MB")
     fam = family(me); print("    parts running:", len(fam))

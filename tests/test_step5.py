@@ -2,8 +2,8 @@ import http.client, json, re, socket, threading, time
 from pathlib import Path
 import pytest
 from test_step4 import FakeListener, Model, Piper, s, say     # the same fake setup
-from ultron import config, safety, server as server_mod, session as session_mod
-from ultron.server import PageServer
+from friday import config, safety, server as server_mod, session as session_mod
+from friday.server import PageServer
 
 
 @pytest.fixture
@@ -125,7 +125,7 @@ def test_typed_confirm_only_fits_the_request_on_screen(web):
 def test_speech_still_cannot_approve_with_the_page_open(web):
     ask(web)
     for t in ["Confirm.", "Yes, confirm.", "Click confirm.", "Press the confirm button."]:
-        web.s.bot.listener.heard = session_mod.config and __import__("ultron.listen", fromlist=["Heard"]).Heard(t, True)
+        web.s.bot.listener.heard = session_mod.config and __import__("friday.listen", fromlist=["Heard"]).Heard(t, True)
         call(web, "POST", "/api/talk", {}); settle(web)
     assert web.s.did == []
 

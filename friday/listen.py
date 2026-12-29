@@ -118,7 +118,7 @@ class WhisperProcess(HelperProcess):
     label = "Speech recognition"
 
     def __init__(self):
-        super().__init__("ultron.whisper_worker", str(config.WHISPER_DIR),
+        super().__init__("friday.whisper_worker", str(config.WHISPER_DIR),
                          str(config.CUDA_DIR), config.HEARING_HINTS)
         try:
             self.next(60)

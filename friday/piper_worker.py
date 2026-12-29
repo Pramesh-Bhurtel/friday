@@ -1,4 +1,4 @@
-"""Runs Piper in its own process: python -m ultron.piper_worker MODEL LENGTH_SCALE
+"""Runs Piper in its own process: python -m friday.piper_worker MODEL LENGTH_SCALE
 
 Reads one JSON string per line; for each, writes sound frames then an empty
 frame. A frame is a 4-byte length followed by 16-bit mono samples. The first
